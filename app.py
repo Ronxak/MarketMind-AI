@@ -103,7 +103,7 @@ with st.form("analysis_form"):
         placeholder="e.g., AI-powered personal tutor for organic chemistry",
         key="idea_input",
     )
-    submitted = st.form_submit_button("🚀 Analyze Idea", use_container_width=True, type="primary")
+    submitted = st.form_submit_button("Analyze Idea", use_container_width=True, type="primary")
 
 if submitted and not query.strip():
     st.warning("Please enter a startup idea first!")
@@ -112,7 +112,7 @@ if submitted and not query.strip():
 if submitted and query.strip():
     st.divider()
 
-    with st.spinner("🤖 Fetching web data and synthesizing context..."):
+    with st.spinner("Fetching web data and synthesizing context..."):
         # 1. Fetch web data
         raw_docs = fetch_web_data(query)
 
@@ -130,14 +130,14 @@ if submitted and query.strip():
             st.error("Could not find relevant data. Please try another idea.")
             st.stop()
 
-    with st.spinner("🧠 Generating embeddings and indexing..."):
+    with st.spinner("Generating embeddings and indexing..."):
         # 3. Embeddings
         embeddings = get_embeddings(chunks)
 
         # 4. Vector DB
         index = create_index(embeddings)
 
-    with st.spinner("🔍 Retrieving context & computing viability..."):
+    with st.spinner("Retrieving context & computing viability..."):
         # 5. Retrieve top chunks
         retrieved_chunks = retrieve(query, index, chunks, k=5)
         context = "\n\n".join(retrieved_chunks)
@@ -188,7 +188,7 @@ if submitted and query.strip():
             print(f"Sample Chunk [10]: {chunks[10][:150]}...")
         print("=" * 50 + "\n")
 
-    with st.spinner("💬 Generating comprehensive market analysis (Groq)..."):
+    with st.spinner("Generating comprehensive market analysis (Groq)..."):
         # 6. Generate Response
         llm_response = generate_response(query, context)
 
@@ -258,7 +258,7 @@ if submitted and query.strip():
 
     st.divider()
 
-    with st.expander("📚 View Retrieved Context Data"):
+    with st.expander("View Retrieved Context Data"):
         for i, chunk in enumerate(retrieved_chunks):
             st.markdown(f"**Chunk {i+1}:**")
             st.info(chunk)
