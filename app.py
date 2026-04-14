@@ -220,15 +220,15 @@ if submitted and query.strip():
 
     # ── Product Metrics ───────────────────────────────────────────
     product_metrics = [
-        ("📈", "Market Demand", demand_score,
+        ("", "Market Demand", demand_score,
          "Indicates how many people are likely interested in this idea."),
-        ("💡", "Idea Strength", idea_strength_score,
+        ("", "Idea Strength", idea_strength_score,
          "Reflects how clear and differentiated your core concept appears."),
-        ("⚔️", "Competition Level", competition_score,
+        ("", "Competition Level", competition_score,
          "Shows how crowded this space seems based on similar discussions."),
-        ("🚀", "Growth Potential", growth_score,
+        ("", "Growth Potential", growth_score,
          "Estimates long-term expansion potential from market context."),
-        ("💰", "Monetization Potential", monetization_score,
+        ("", "Monetization Potential", monetization_score,
          "Estimates how easily this idea can convert into revenue."),
     ]
 
